@@ -25,7 +25,8 @@ Publicados como assets do [último release](https://github.com/crdcj/pyield-data
 - O processo é idempotente e não tem retentativa própria: fonte fora do ar vira
   log e a execução seguinte tenta de novo.
 - [`check.yml`](.github/workflows/check.yml) roda uma vez por dia e é o único
-  alarme: fica vermelho enquanto faltar algum pregão da janela.
+  alarme: fica vermelho enquanto faltar algum pregão da janela, exceto o mais
+  recente (o agendador do GitHub atrasa os jobs em várias horas).
 
 ## Rodando localmente
 

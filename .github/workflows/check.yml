@@ -2,8 +2,9 @@ name: Verificação de Dados
 
 on:
   schedule:
-    # 07:17 BRT, depois das tentativas da madrugada. É o único alarme: fica
-    # vermelho enquanto faltar algum pregão dos últimos 5 dias úteis.
+    # 07:17 BRT, depois das tentativas da madrugada (o GitHub costuma atrasar
+    # várias horas). É o único alarme: fica vermelho enquanto faltar algum
+    # pregão dos últimos 5 dias úteis, exceto o mais recente.
     - cron: "17 10 * * *"
   workflow_dispatch:
 
@@ -18,7 +19,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Install uv
-        uses: astral-sh/setup-uv@v10.3.3
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Download data from Latest Release
         env:

@@ -1,4 +1,9 @@
-"""Falha se o último release não tiver todos os pregões da janela de atualização."""
+"""Falha se o último release não tiver todos os pregões da janela de atualização.
+
+O pregão mais recente da janela é ignorado: o agendador do GitHub atrasa os jobs
+em várias horas, e este check pode rodar antes de alguma atualização ter buscado
+o dia. Só um atraso de mais de um pregão vira alarme.
+"""
 
 import sys
 
@@ -6,7 +11,7 @@ from update import DATASETS, dates_to_update, missing_dates
 
 
 def main() -> None:
-    dates = dates_to_update()
+    dates = dates_to_update()[:-1]
     missing = [
         f"{dataset.name}@{date}"
         for dataset in DATASETS
